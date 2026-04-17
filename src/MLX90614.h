@@ -22,6 +22,8 @@ class MLX90614 : public TwoWireDevice
         float readObjectTemp();   // Object (IR) temperature in °C
         float readAmbientTemp();  // Ambient (die) temperature in °C
 
+        uint32_t max_clock() const override { return 100000; };
+
     protected:
         float readTemp(uint8_t reg);
 
