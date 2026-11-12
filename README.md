@@ -21,3 +21,6 @@ MLX90614-datasheet-melexis.pdf (included)
 If `MLX90614_CHECK_PEC` is defined in `MLX90614.h`, enabling SMBus
 Packet Error Code verification on every read (CRC-8, polynomial 0x07).
 Comment out the define to use a simpler 2-byte read without CRC checking.
+
+## Author
+This software is written by [Tijs van Roon](https://github.com/knifter). It is free to use under the [MIT License](LICENSE).
