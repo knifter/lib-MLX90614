@@ -37,11 +37,9 @@ float MLX90614::readTemp(uint8_t reg)
 {
 #ifdef MLX90614_CHECK_PEC
     uint8_t buf[3];
-    readreg(reg, buf, 3);
-    Serial.printf("Read[%02x] = %02x %02x %02x\n", reg, buf[0], buf[1], buf[2]);
-
-    if (last_error())
+    if (!readreg(reg, buf, 3))
         return NAN;
+    Serial.printf("Read[%02x] = %02x %02x %02x\n", reg, buf[0], buf[1], buf[2]);
 
     uint8_t crc = 0;
     crc = crc8_byte(crc, (_i2caddr << 1) | 0);  // write address
